@@ -67,4 +67,8 @@ namespace chenin
     outer_center_.x = inner_center_.x + (outer_center_.x - inner_center_.x) * k;
     outer_center_.y = inner_center_.y + (outer_center_.y - inner_center_.y) * k;
   }
+  Shape *Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
 }

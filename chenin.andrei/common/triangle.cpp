@@ -73,4 +73,8 @@ namespace chenin
     c_.x = center.x + (c_.x - center.x) * k;
     c_.y = center.y + (c_.y - center.y) * k;
   }
+  Shape *Triangle::clone() const
+  {
+    return new Triangle(*this);
+  }
 }
