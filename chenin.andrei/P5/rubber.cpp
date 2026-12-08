@@ -31,7 +31,7 @@ namespace chenin
 
   double Rubber::getArea() const
   {
-    const double PI = std::acos(-1.0);
+    constexpr double PI = 3.14159265358979323846;
     const double diff = outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_;
     return PI * diff;
   }

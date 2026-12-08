@@ -93,36 +93,32 @@ int main()
 {
   const std::size_t COUNT = 3;
   chenin::Shape *shapes[COUNT] = {nullptr, nullptr, nullptr};
-
   const double RECT_W = 4.0;
   const double RECT_H = 2.0;
+  const chenin::point_t RECT_POS{1.0, 1.0};
   const double TRI_X2 = 3.0;
   const double TRI_Y3 = 4.0;
+  const chenin::point_t RUB_IN_POS{1.0, 0.0};
+  const double RUB_R_IN = 1.0;
   const double RUB_R_OUT = 5.0;
-
   try
   {
-    shapes[0] = new chenin::Rectangle(RECT_W, RECT_H, {1.0, 1.0});
+    shapes[0] = new chenin::Rectangle(RECT_W, RECT_H, RECT_POS);
     shapes[1] = new chenin::Triangle({0.0, 0.0}, {TRI_X2, 0.0}, {0.0, TRI_Y3});
-    shapes[2] = new chenin::Rubber({1.0, 0.0}, 1.0, {0.0, 0.0}, RUB_R_OUT);
-
+    shapes[2] = new chenin::Rubber(RUB_IN_POS, RUB_R_IN, {0.0, 0.0}, RUB_R_OUT);
     std::cout << "--- BEFORE ---\n";
     chenin::printReport(shapes, COUNT);
-
     chenin::point_t anchor{0.0, 0.0};
-    double k = 1.0;
+    double k = 0.0;
     if (!(std::cin >> anchor.x >> anchor.y >> k))
     {
       std::cerr << "Error: invalid input\n";
       chenin::freeShapes(shapes, COUNT);
       return 1;
     }
-
     chenin::isoScaleAll(shapes, COUNT, anchor, k);
-
     std::cout << "--- AFTER ---\n";
     chenin::printReport(shapes, COUNT);
-
     chenin::freeShapes(shapes, COUNT);
   }
   catch (const std::exception &e)
@@ -131,6 +127,5 @@ int main()
     chenin::freeShapes(shapes, COUNT);
     return 1;
   }
-
   return 0;
 }
